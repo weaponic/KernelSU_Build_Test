@@ -101,7 +101,7 @@ jobs:
         echo "CONFIG_KSU_MANUAL_HOOK=y" >> arch/arm64/configs/vendor/kona-perf_defconfig
         # KernelSU config appended above
 
-        sed -i 's/ -dirty//g' scripts/setlocalversion
+        sed -i 's/ -dirty//g' scripts/setlocalversion; { echo "### KSU diag"; ls -l drivers/kernelsu; git -C KernelSU-Next log --oneline -1; grep -n CONFIG_KSU arch/arm64/configs/vendor/kona-perf_defconfig || true; } >> "$GITHUB_STEP_SUMMARY" 2>&1
 
     - name: Build kernel
       run: |
@@ -117,8 +117,8 @@ jobs:
         EX_CMD="LD=ld.lld LLVM=1"
         DEFCONFIG="vendor/kona-perf_defconfig vendor/oplus.config"
 
-        make O=out CC=clang $BA_CMD $EX_CMD $DEFCONFIG
-        make -j$(nproc --all) O=out CC=clang $BA_CMD $EX_CMD
+        make O=out CC=clang $BA_CMD $EX_CMD $DEFCONFIG > /tmp/cfg.log 2>&1 || { { echo "### defconfig output"; tail -n 60 /tmp/cfg.log; } >> "$GITHUB_STEP_SUMMARY"; }
+        make -j$(nproc --all) O=out CC=clang $BA_CMD $EX_CMD > /tmp/build.log 2>&1 || { { echo "### build output"; tail -n 120 /tmp/build.log; } >> "$GITHUB_STEP_SUMMARY"; exit 1; }
 
     - name: Collect build metadata
       id: metadata

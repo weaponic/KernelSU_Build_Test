@@ -89,15 +89,16 @@ jobs:
           https://github.com/LineageOS/android_kernel_oneplus_sm8250 \
           android-kernel
 
-    - name: Set up KernelSU (backslashxx)
+    - name: Set up KernelSU-Next (legacy)
       run: |
         cd "$GITHUB_WORKSPACE/kernel_workspace/android-kernel"
 
         curl -LSs \
-          https://raw.githubusercontent.com/backslashxx/KernelSU/master/kernel/setup.sh \
-          | bash -s master
+          https://raw.githubusercontent.com/KernelSU-Next/KernelSU-Next/legacy/kernel/setup.sh \
+          | bash -s legacy
 
-        echo "CONFIG_KSU_HACK_ARM64_BRANCH_LINK=y" \
+        printf '%s
+' CONFIG_KSU=y CONFIG_KSU_MANUAL_HOOK=y \
           >> arch/arm64/configs/vendor/kona-perf_defconfig
 
         sed -i 's/ -dirty//g' scripts/setlocalversion
@@ -124,10 +125,10 @@ jobs:
       run: |
         cd "$GITHUB_WORKSPACE/kernel_workspace/android-kernel"
 
-        KSU_VERSION="$(grep -oP 'KSU_VERSION\s*=\s*\K\d+' KernelSU/kernel/Makefile | tail -n1)"
+        KSU_VERSION="$(git -C KernelSU-Next describe --tags --always || echo unknown)"
         KERNEL_VERSION="$(cat out/include/config/kernel.release)"
         BUILD_TIME="$(TZ=Asia/Shanghai date '+%Y-%m-%d')"
-        AK3_ARTIFACT_NAME="AK3-${{ env.Lineage_VERSION }}-OPlus-SM8250-backslashxx_KSU_${KSU_VERSION}"
+        AK3_ARTIFACT_NAME="AK3-${{ env.Lineage_VERSION }}-OPlus-SM8250-KernelSU-Next_KSU_${KSU_VERSION}"
 
         echo "KSU_VERSION=$KSU_VERSION"
         echo "KERNEL_VERSION=$KERNEL_VERSION"

@@ -11,7 +11,7 @@ env:
 jobs:
   build:
     name: Build Kernel
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     outputs:
       ak3_artifact_id: ${{ steps.upload-ak3.outputs.artifact-id }}
@@ -45,7 +45,7 @@ jobs:
           g++-multilib \
           bzip2 \
           libbz2-dev \
-          liblz4-tool \
+          lz4 \
           make \
           squashfs-tools \
           dpkg-dev \
@@ -53,7 +53,7 @@ jobs:
           python3 \
           bc \
           libc6-dev-i386 \
-          libncurses5-dev
+          libncurses-dev
 
         mkdir -p "$GITHUB_WORKSPACE/kernel_workspace"
 
@@ -169,7 +169,7 @@ jobs:
 
   notify:
     name: Send AnyKernel3 to Telegram
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: build
     if: needs.build.result == 'success'
 

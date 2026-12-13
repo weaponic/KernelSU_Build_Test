@@ -97,9 +97,9 @@ jobs:
           https://raw.githubusercontent.com/KernelSU-Next/KernelSU-Next/legacy/kernel/setup.sh \
           | bash -s legacy
 
-        printf '%s
-' CONFIG_KSU=y CONFIG_KSU_MANUAL_HOOK=y \
-          >> arch/arm64/configs/vendor/kona-perf_defconfig
+        echo "CONFIG_KSU=y" >> arch/arm64/configs/vendor/kona-perf_defconfig
+        echo "CONFIG_KSU_MANUAL_HOOK=y" >> arch/arm64/configs/vendor/kona-perf_defconfig
+        # KernelSU config appended above
 
         sed -i 's/ -dirty//g' scripts/setlocalversion
 

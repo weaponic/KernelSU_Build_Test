@@ -98,8 +98,8 @@ jobs:
           | bash -s legacy
 
         echo "CONFIG_KSU=y" >> arch/arm64/configs/vendor/kona-perf_defconfig
-        echo "CONFIG_KSU_MANUAL_HOOK=y" >> arch/arm64/configs/vendor/kona-perf_defconfig
-        # KernelSU config appended above
+        echo "CONFIG_KSU_SYSCALL_TABLE_HOOK=y" >> arch/arm64/configs/vendor/kona-perf_defconfig
+        echo "# CONFIG_KSU_MANUAL_HOOK is not set" >> arch/arm64/configs/vendor/kona-perf_defconfig
 
         sed -i 's/ -dirty//g' scripts/setlocalversion; { echo "### KSU diag"; ls -l drivers/kernelsu; git -C KernelSU-Next log --oneline -1; grep -n CONFIG_KSU arch/arm64/configs/vendor/kona-perf_defconfig || true; } >> "$GITHUB_STEP_SUMMARY" 2>&1
 
